@@ -1,1 +1,44 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一段亲身经历，一个项目的起点。即将发布。"><title>文章 · Insensitive?</title><link rel="stylesheet" href="../assets/style.css"></head><body><div class="wrap"><header class="site-head"><a class="brand" href="index.html" aria-label="Insensitive?"><img src="../assets/logo.webp" alt="Insensitive?"></a><nav class="nav" aria-label="Main navigation"><a href="index.html">首页</a><a href="story.html" aria-current="page">文章</a><a href="artworks.html">作品</a><a href="map.html">蜘蛛地图</a><a href="news.html">相关新闻</a><a href="events.html">艺术活动</a><a href="good.html">公益合作</a><a href="mind.html">心理健康</a></nav><div class="tools"><a href="../en/story.html" lang="en">EN</a></div></header><main><div class="page-title"><h1>文章</h1><p>一段亲身经历，一个项目的起点。即将发布。</p></div><div class="coming">即将推出</div></main><footer><div class="footer-links"><a href="blog.html">博客</a><a href="about.html">关于／联系</a><a href="play.html">打地鼠游戏</a></div><div>© Insensitive?</div></footer></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拿联邦经费服务华人，却歧视华人：这还不是最糟的 · Insensitive?</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    .story-wrap{max-width:820px;margin:48px auto;padding:0 22px 72px}
+    .story-content{font-size:17px;line-height:1.95;overflow-wrap:anywhere}
+    .story-content h1{font-size:2em;line-height:1.35;margin:0 0 14px}
+    .story-content h2{font-size:1.35em;line-height:1.5;margin:2.2em 0 .7em}
+    .story-content p{margin:0 0 1.15em}
+    .story-content blockquote{margin:1.2em 0;padding:.2em 1em;border-left:3px solid #999}
+    .story-content a{overflow-wrap:anywhere}
+    .story-error{padding:28px 0;text-align:center}
+  </style>
+</head>
+<body>
+  <main class="story-wrap">
+    <article id="article-content" class="story-content">
+      <p>正在加载文章……</p>
+    </article>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script>
+  (async function () {
+    const target = document.getElementById('article-content');
+    try {
+      const response = await fetch('./story.md');
+      if (!response.ok) throw new Error('文章文件未找到');
+      let md = await response.text();
+      // 将独立成行的 **章节标题** 转成二级标题，其余粗体不变。
+      md = md.replace(/^\\s*\\*\\*([^*\\n]+)\\*\\*\\s*$/gm, '\\n## $1\\n');
+      target.innerHTML = marked.parse(md);
+      const firstHeading = target.querySelector('h1');
+      if (firstHeading) document.title = firstHeading.textContent + ' · Insensitive?';
+    } catch (e) {
+      target.innerHTML = '<p class="story-error">文章加载失败，请检查同一文件夹里的 story.md 是否已上传。</p>';
+    }
+  })();
+  </script>
+</body>
+</html>
